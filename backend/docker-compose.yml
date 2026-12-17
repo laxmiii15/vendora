@@ -1,5 +1,7 @@
+name: vendora
 services:
   postgres:
+  
     image: postgres:17
     container_name: vendora-db
     ports:

@@ -20,7 +20,7 @@ async function bootstrap() {
 
   app.enableCors({
     origin: 'http://localhost:5000',
-    credentials: false,
+    credentials: true,
   });
 
   const configService = app.get(ConfigService);
