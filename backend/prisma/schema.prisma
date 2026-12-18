@@ -8,6 +8,105 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  password     String?
+  firstName    String?
+  lastName     String?
+  role         UserRole      @default(CUSTOMER)
+  status       UserStatus    @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  fulfillments Fulfillment[]
+  orders       Order[]
+  products     Product[]
+
+  @@index([role])
+  @@index([status])
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String?
+  price       Int
+  stock       Int           @default(0)
+  status      ProductStatus @default(DRAFT)
+  sellerId    String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  categoryId  String
+  size        ProductSize
+  imageUrl    String?
+  orderItems  OrderItem[]
+  category    Category      @relation(fields: [categoryId], references: [id])
+  seller      User          @relation(fields: [sellerId], references: [id])
+
+  @@index([sellerId])
+  @@index([status])
+  @@index([categoryId])
+  @@index([size])
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Order {
+  id           String        @id @default(cuid())
+  status       OrderStatus   @default(PENDING)
+  total        Int
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  customerId   String
+  fulfillments Fulfillment[]
+  customer     User          @relation(fields: [customerId], references: [id])
+  items        OrderItem[]
+
+  @@index([customerId])
+  @@index([status])
+}
+
+model OrderItem {
+  id            String      @id @default(cuid())
+  orderId       String
+  productId     String
+  quantity      Int
+  unitPrice     Int
+  fulfillmentId String
+  fulfillment   Fulfillment @relation(fields: [fulfillmentId], references: [id])
+  order         Order       @relation(fields: [orderId], references: [id])
+  product       Product     @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([fulfillmentId])
+}
+
+model Fulfillment {
+  id             String            @id @default(cuid())
+  orderId        String
+  sellerId       String
+  status         FulfillmentStatus @default(PENDING)
+  trackingNumber String?
+  shippedAt      DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  order          Order             @relation(fields: [orderId], references: [id])
+  seller         User              @relation(fields: [sellerId], references: [id])
+  items          OrderItem[]
+
+  @@unique([orderId, sellerId])
+  @@index([sellerId, status])
+}
+
 enum UserRole {
   CUSTOMER
   SELLER
@@ -45,122 +144,9 @@ enum OrderStatus {
   CANCELLED
 }
 
-// Per-seller progress on one order. CANCELLED only ever follows the whole
-// order being cancelled — sellers can't cancel their part on their own.
 enum FulfillmentStatus {
   PENDING
   SHIPPED
   DELIVERED
   CANCELLED
-}
-
-model User {
-  id        String     @id @default(cuid())
-  email     String     @unique
-  password  String?
-  firstName String?
-  lastName  String?
-  role      UserRole   @default(CUSTOMER)
-  status    UserStatus @default(ACTIVE)
-
-  products     Product[]
-  orders       Order[]
-  fulfillments Fulfillment[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([role])
-  @@index([status])
-}
-
-model Product {
-  id          String        @id @default(cuid())
-  name        String
-  slug        String        @unique
-  description String?
-  price       Int
-  stock       Int           @default(0)
-  status      ProductStatus @default(DRAFT)
-  size        ProductSize
-  imageUrl    String?
-
-  sellerId String
-  seller   User   @relation(fields: [sellerId], references: [id])
-
-  categoryId String
-  category   Category @relation(fields: [categoryId], references: [id])
-
-  orderItems OrderItem[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([sellerId])
-  @@index([status])
-  @@index([categoryId])
-  @@index([size])
-}
-
-model Category {
-  id        String   @id @default(cuid())
-  name      String
-  slug      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  products Product[]
-}
-
-model Order {
-  id         String      @id @default(cuid())
-  customerId String
-  customer   User        @relation(fields: [customerId], references: [id])
-  status     OrderStatus @default(PENDING)
-  total      Int
-
-  items        OrderItem[]
-  fulfillments Fulfillment[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([customerId])
-  @@index([status])
-}
-
-model OrderItem {
-  id            String      @id @default(cuid())
-  orderId       String
-  order         Order       @relation(fields: [orderId], references: [id])
-  productId     String
-  product       Product     @relation(fields: [productId], references: [id])
-  fulfillmentId String
-  fulfillment   Fulfillment @relation(fields: [fulfillmentId], references: [id])
-  quantity      Int
-  unitPrice     Int
-
-  @@index([orderId])
-  @@index([productId])
-  @@index([fulfillmentId])
-}
-
-// One row per (order, seller): the slice of an order a single seller ships.
-model Fulfillment {
-  id             String            @id @default(cuid())
-  orderId        String
-  order          Order             @relation(fields: [orderId], references: [id])
-  sellerId       String
-  seller         User              @relation(fields: [sellerId], references: [id])
-  status         FulfillmentStatus @default(PENDING)
-  trackingNumber String?
-  shippedAt      DateTime?
-
-  items OrderItem[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([orderId, sellerId])
-  @@index([sellerId, status])
 }

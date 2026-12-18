@@ -30,16 +30,16 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 bg-surface">
+   <div className="group flex flex-col gap-3 bg-surface">
       <Link href={`/products/${product.slug}`} className="flex flex-col gap-3">
-        <div className="relative aspect-square overflow-hidden bg-[#f5f5f5]">
+       <div className="relative aspect-square overflow-hidden bg-[#f7f6f3]">
           {product.imageUrl ? (
             <Image
               src={product.imageUrl}
               alt={product.name}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-              className="object-contain p-4"
+              className="object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-110"
             />
           ) : (
             <div
@@ -66,7 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
               {product.category.name}
             </span>
           )}
-          <h3 className="leading-snug font-medium text-ink hover:text-brand-ink">
+          <h3 className="line-clamp-2 min-h-10 text-sm leading-6 font-medium text-ink transition-colors duration-200 group-hover:text-brand-ink">
             {product.name}
           </h3>
         </div>
@@ -79,7 +79,7 @@ export function ProductCard({ product }: { product: Product }) {
           variant={added ? 'secondary' : 'primary'}
           disabled={isOutOfStock}
           onClick={handleAddToCart}
-          className="px-4 py-1.5 text-xs"
+          className="px-4 py-2 text-xs transition-all duration-200"
         >
           {added ? 'Added ✓' : 'Add to cart'}
         </Button>

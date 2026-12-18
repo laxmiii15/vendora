@@ -45,7 +45,7 @@ export default function ProductDetailPage() {
   return (
     <div className="flex flex-1 flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:py-14">
         {loading && <LoadingState />}
         {error && <ErrorState message={error.message} />}
 
@@ -58,15 +58,15 @@ export default function ProductDetailPage() {
               &larr; Back to shop
             </Link>
 
-            <div className="mt-6 grid gap-10 sm:grid-cols-2">
-              <div className="relative aspect-square overflow-hidden bg-[#f5f5f5]">
+            <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className="relative aspect-square overflow-hidden bg-[#f7f6f3]">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}
                     alt={product.name}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
-                    className="object-contain p-6"
+                    className="object-contain p-8 transition-transform duration-500 hover:scale-105"
                     priority
                   />
                 ) : (
@@ -83,7 +83,7 @@ export default function ProductDetailPage() {
                 )}
               </div>
 
-              <div className="flex flex-col gap-4">
+             <div className="flex flex-col gap-5 py-2 lg:py-6">
                 {product.category && (
                   <span
                     className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${categoryColor(product.categoryId).pill}`}
@@ -92,11 +92,11 @@ export default function ProductDetailPage() {
                   </span>
                 )}
 
-                <h1 className="font-display text-3xl font-semibold text-ink">
+               <h1 className="font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
                   {product.name}
                 </h1>
 
-                <p className="text-2xl font-semibold text-ink">
+                <p className="text-3xl font-semibold tracking-tight text-ink">
                   {formatPrice(product.price)}
                 </p>
 
@@ -122,7 +122,7 @@ export default function ProductDetailPage() {
                   variant={added ? 'secondary' : 'primary'}
                   disabled={isOutOfStock}
                   onClick={handleAddToCart}
-                  className="w-full"
+                  className="w-full py-3 text-sm transition-all duration-200"
                 >
                   {added ? 'Added ✓' : 'Add to cart'}
                 </Button>

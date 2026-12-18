@@ -38,8 +38,8 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
-      eyebrow="Your account"
-      title="Log in to your account"
+      eyebrow="WELCOME TO VENDORA"
+      title="Welcome back."
       footer={
         <>
           Don&apos;t have an account?{' '}
@@ -49,7 +49,7 @@ export default function LoginPage() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <Input
           variant="boxed"
           label="Email address"
@@ -75,7 +75,7 @@ export default function LoginPage() {
           type="submit"
           variant="solid"
           disabled={loading}
-          className="mt-3 w-full"
+          className="mt-2 w-full py-3 transition-all duration-200"
         >
           {loading ? 'Logging in…' : 'Log in'}
         </Button>

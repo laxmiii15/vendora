@@ -84,19 +84,32 @@ export default function CheckoutPage() {
   return (
     <div className="flex flex-1 flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-        <h1 className="font-display text-3xl font-semibold text-ink">Checkout</h1>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
+            Almost yours
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-semibold text-ink">
+            Checkout
+          </h1>
+          <p className="mt-2 text-sm text-ink-muted">
+            Review your order before proceeding to secure payment.
+          </p>
+        </div>
 
-        <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-rule bg-surface p-6">
+        <div className="mt-8 flex flex-col gap-5 border border-rule bg-surface p-6 sm:p-8">
           {items.map((line) => (
-            <div key={line.productId} className="flex items-center justify-between text-sm">
+            <div
+              key={line.productId}
+              className="flex items-start justify-between gap-4 border-b border-rule pb-4 text-sm last:border-0"
+            >
               <span className="text-ink">
                 {line.name} <span className="text-ink-muted">× {line.quantity}</span>
               </span>
               <span className="text-ink">{formatPrice(line.price * line.quantity)}</span>
             </div>
           ))}
-          <div className="mt-2 flex items-center justify-between border-t border-rule pt-3 text-lg">
+          <div className="flex items-center justify-between border-t border-rule pt-5 text-lg">
             <span className="font-medium text-ink">Total</span>
             <span className="font-semibold text-ink">{formatPrice(totalPrice)}</span>
           </div>
@@ -111,12 +124,13 @@ export default function CheckoutPage() {
         <Button
           onClick={handlePlaceOrder}
           disabled={isProcessing}
-          className="mt-6 w-full"
+          className="mt-6 w-full py-3 text-sm transition-all duration-200"
         >
           {isProcessing ? 'Redirecting to payment…' : 'Place order & pay'}
         </Button>
-        <p className="mt-3 text-center text-xs text-ink-faint">
-          You&apos;ll be redirected to Stripe to complete payment.
+        <p className="mt-4 text-center text-xs leading-5 text-ink-faint">
+          Secure payment powered by Stripe. You&apos;ll be redirected to Stripe to
+          complete your purchase.
         </p>
       </main>
     </div>
