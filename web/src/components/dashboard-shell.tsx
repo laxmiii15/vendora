@@ -7,7 +7,7 @@ import { LoadingState } from '@/components/loading-state';
 import { useAuth } from '@/lib/auth-context';
 import type { UserRole } from '@/lib/types';
 
-const noopSubscribe = () => () => {};
+const noopSubscribe = () => () => { };
 
 // The session lives in localStorage, so on the server (and during hydration)
 // `user` is always null. Without this, a hard refresh on a dashboard page
@@ -81,11 +81,10 @@ export function DashboardShell({
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`block whitespace-nowrap px-3 py-2 text-sm transition-colors ${
-                      active
+                    className={`block whitespace-nowrap px-3 py-2 text-sm transition-colors ${active
                         ? 'bg-ink text-surface'
                         : 'text-ink hover:bg-surface-sunken'
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </Link>

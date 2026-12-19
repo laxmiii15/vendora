@@ -275,7 +275,7 @@ export function Header() {
       )}
 
       <div className="border-b border-rule">
-        <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-4 sm:px-8 lg:px-12">
+        <div className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 sm:px-8 lg:px-12">
           <div className="flex items-center">
             <button
               type="button"
@@ -294,7 +294,7 @@ export function Header() {
             </button>
             <Link
               href="/"
-              className="font-display text-[28px] font-semibold uppercase tracking-[0.25em] text-ink max-lg:hidden"
+              className="font-display text-[26px] font-semibold uppercase tracking-[0.22em] text-ink transition-opacity hover:opacity-70 max-lg:hidden"
             >
               Vendora
             </Link>
@@ -314,8 +314,8 @@ export function Header() {
           {/* Wordmark is centered on mobile, where the centre nav is hidden. */}
           <Link
             href="/"
-            className="col-start-2 row-start-1 font-display text-2xl font-semibold uppercase tracking-[0.2em] text-ink lg:hidden"
-          >
+            className="col-start-2 row-start-1 font-display text-xl font-semibold uppercase tracking-[0.18em] text-ink lg:hidden"
+            >
             Vendora
           </Link>
 

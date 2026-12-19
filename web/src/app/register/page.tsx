@@ -47,8 +47,8 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout
-      eyebrow="Your account"
-      title="Create an account"
+      eyebrow="JOIN VENDORA"
+      title="Create your account."
       footer={
         <>
           Already have an account?{' '}
@@ -58,8 +58,8 @@ export default function RegisterPage() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input
             variant="boxed"
             label="First name"
@@ -99,7 +99,7 @@ export default function RegisterPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
-          <p className="mt-1.5 text-[11px] text-ink-muted">
+          <p className="mt-2 text-xs leading-5 text-ink-muted">
             At least 8 characters.
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function RegisterPage() {
           type="submit"
           variant="solid"
           disabled={loading}
-          className="mt-3 w-full"
+          className="mt-2 w-full py-3 transition-all duration-200"
         >
           {loading ? 'Creating account…' : 'Create account'}
         </Button>
